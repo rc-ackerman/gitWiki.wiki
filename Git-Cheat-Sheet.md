@@ -42,3 +42,31 @@
   9. Commit - `git commit -m <commit_message>` will commit files that have been added to the current commit index with the message passed.
 
   10. Push - `git push origin <branch_name>` will push *local* commits to the remote branch.
+
+  > Other Useful Commands - USE WITH CAUTION
+
+  1. Reset - `git reset` will reset ALL changes to the HEAD (the current revision that your branch is sitting at)
+
+  2. Checkout - An alternate syntax for `git checkout` is `git checkout <*branch_name*> -- <file_names>` Instead of checking out a branch, it will check out the file from the HEAD revision. Effectively the same as `git reset` but for a single file at a time.
+    * This will support multiple, space-separated values for the `<file_names>` argument.
+    * If the optional argument `<branch_name>` is passed, this will checkout from the HEAD revision of the index file for the given branch name. This can be useful for pulling an unmerged file from another branch into your current local branch if it has useful/needed functionality.
+
+
+## Git Configuration
+  When using git in the command line, you're able to set a bunch of configuration options in order to make your life a little easier. The first part of this section will contain the basics, the second part will have some things that are a bit more advanced.
+
+  #### Basic Git Configuration
+  >The Global flag in most of these commands will just set it for all repos and branches on your vagrant box. This is recommended so you only have to do this once.
+
+  1. `git config --global user.name "<user_name>"`
+    * This will set the author name for all of your commit messages. The quotation marks are important, as it "expects" a first and last name.
+  2. `git config --global user.email "<user_email>"`
+    * Also for the commit messages, this attaches an email address for the author.
+  3. `git config credential.helper store`
+    * This command will store your entered username and password for multiple pushes/pulls.
+
+  >Some slightly more advanced ones. Not always needed.
+
+  1. `git remote add <name> <repo_url>`
+    * This is going to be most helpful when also updating documentation (which isn't always, obviously), as you can add, say `wiki` to the remote that way you can just update it from the command line.
+    * Example - `git remote add wiki https://github.com/rc-ackerman/gitWiki.wiki.git`
